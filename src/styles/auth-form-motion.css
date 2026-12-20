@@ -1,0 +1,88 @@
+.auth-form-motion {
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--ring);
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-dur-a: 80ms;
+  --shake-dur-b: 60ms;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --revert-dur: 280ms;
+}
+
+.auth-form-motion .t-gen-pending {
+  opacity: 0;
+}
+
+.auth-form-motion .t-focus-ring {
+  outline: none;
+}
+
+.auth-form-motion .t-focus-ring:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.auth-form-motion .t-input {
+  transition: border-color 150ms ease-out;
+  will-change: transform;
+}
+
+.auth-form-motion .t-input.is-error {
+  transition: border-color var(--revert-dur) ease-out;
+}
+
+.auth-form-motion .t-input.is-shaking {
+  animation: t-auth-input-shake calc(
+      var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2
+    ) linear;
+}
+
+.auth-form-motion .t-input-wrap [data-slot="form-message"] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--revert-dur) ease-out,
+    visibility 0s linear var(--revert-dur);
+}
+
+.auth-form-motion .t-input-wrap.is-error [data-slot="form-message"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--revert-dur) ease-out,
+    visibility 0s linear 0s;
+}
+
+@keyframes t-auth-input-shake {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: var(--shake-ease);
+  }
+
+  28.57% {
+    transform: translateX(var(--shake-distance));
+    animation-timing-function: var(--shake-ease);
+  }
+
+  57.14% {
+    transform: translateX(calc(var(--shake-distance) * -1));
+    animation-timing-function: var(--shake-ease);
+  }
+
+  78.57% {
+    transform: translateX(var(--shake-overshoot));
+    animation-timing-function: var(--shake-ease);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-form-motion .t-input {
+    animation: none !important;
+    transform: none !important;
+  }
+}

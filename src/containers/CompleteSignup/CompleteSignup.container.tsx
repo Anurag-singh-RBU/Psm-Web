@@ -9,6 +9,7 @@ import { Icon } from "@ui/Icon";
 import { IconButton } from "@ui/IconButton";
 
 import { ROUTE_PATHS } from "@/router/route.constants";
+import { useGeneratedButtonReveal } from "@/hooks/useGeneratedButtonReveal";
 import { TextLink } from "@ui/TextLink";
 import { Badge } from "@ui/Badge";
 import React from "react";
@@ -33,8 +34,8 @@ export const CompleteSignup = () => {
     });
 
     const isSubmitting = reactform.formState.isSubmitting;
-    const arrowState = isSubmitting ? 'launch' : reactform.formState.isValid ? 'on' : 'idle';
-
+    const isSubmitAvailable = reactform.formState.isValid && !isSubmitting;
+    const submitButtonRef = useGeneratedButtonReveal(isSubmitAvailable);
     const handleAvatarChange = (
         event: React.ChangeEvent<HTMLInputElement>,
     ) => {
@@ -87,7 +88,7 @@ export const CompleteSignup = () => {
     };
 
     return (
-        <section className="w-full max-w-110">
+        <section className="auth-form-motion w-full max-w-110">
             <header className="mb-9 relative">
                 <div className="mb-4">
                     <Icon name="shards" className="h-16 w-24 absolute sm:-top-10 sm:left-48 -top-11 left-41" aria-hidden="true" />
@@ -99,7 +100,7 @@ export const CompleteSignup = () => {
 
                 <p className="mt-2 leading-7 text-muted-foreground font-medium">
                     Already on XPire ?{" "}
-                    <TextLink to={ROUTE_PATHS.LOGIN} aria-label="Navigate to login page">
+                    <TextLink to={ROUTE_PATHS.LOGIN} className="t-focus-ring" aria-label="Navigate to login page">
                         Si<span className="font-mono">g</span>n In
                     </TextLink>
                 </p>
@@ -145,7 +146,7 @@ export const CompleteSignup = () => {
                                                     fileInputRef.current.value = "";
                                                 }
                                             }}
-                                            className="absolute -right-1.5 -top-0.5 border-2 border-card bg-destructive text-white hover:bg-destructive-soft hover:text-destructive 
+                                            className="t-focus-ring absolute -right-1.5 -top-0.5 border-2 border-card bg-destructive text-white hover:bg-destructive-soft hover:text-destructive 
                                             focus:ring-2 focus:ring-destructive focus:ring-offset-2 transform transition duration-300"
                                         />
                                     </React.Fragment>
@@ -173,7 +174,7 @@ export const CompleteSignup = () => {
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className="w-auto py-0"
+                                        className="t-focus-ring w-auto py-0"
                                         onClick={() => fileInputRef.current?.click()}
                                         disabled={isSubmitting}
                                         startAdornment={<Icon name="add" aria-hidden="true" />}>
@@ -182,7 +183,7 @@ export const CompleteSignup = () => {
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className="w-auto py-0"
+                                        className="t-focus-ring w-auto py-0"
                                         onClick={() => fileInputRef.current?.click()}
                                         disabled={isSubmitting}
                                         startAdornment={<Icon name="update" aria-hidden="true" />}>
@@ -210,10 +211,12 @@ export const CompleteSignup = () => {
                             type="text"
                             label="Username"
                             placeholder=" "
+                            className="t-focus-ring focus-visible:ring-0"
                             autoComplete="off"
                             autoCapitalize="none"
                             spellCheck={false}
                             required
+                            animateError
                             disabled={isSubmitting}
                             description="Choose a unique username"
                         />
@@ -226,8 +229,10 @@ export const CompleteSignup = () => {
                             type="text"
                             label="First name"
                             placeholder=" "
+                            className="t-focus-ring focus-visible:ring-0"
                             autoComplete="given-name"
                             required
+                            animateError
                             disabled={isSubmitting}
                         />
 
@@ -237,33 +242,24 @@ export const CompleteSignup = () => {
                             type="text"
                             label="Last name"
                             placeholder=" "
+                            className="t-focus-ring focus-visible:ring-0"
                             autoComplete="family-name"
                             required
+                            animateError
                             disabled={isSubmitting}
                         />
                     </div>
 
-                    <div className="cta-group relative">
-                        <Button
-                            type="submit"
-                            className="w-full font-mono font-semibold"
-                            isLoading={reactform.formState.isSubmitting}
-                            disabled={reactform.formState.isSubmitting || !reactform.formState.isValid}>
-                            {reactform.formState.isSubmitting ? null : "Submit"}
-                        </Button>
-
-                        {!reactform.formState.isSubmitting && reactform.formState.isValid && (
-                            <div
-                                aria-hidden="true"
-                                data-state={arrowState}
-                                className="cta-arrow -right-2 -bottom-20 sm:-right-25 sm:-bottom-22">
-                                <div className="cta-arrow__nudge">
-                                    <div className="cta-arrow__draw">
-                                        <Icon name="loopArrow" aria-hidden="true" className="h-25 w-25 sm:h-30 sm:w-30" />
-                                    </div>
-                                </div>
-                            </div>
+                    <div className="cta-group relative min-h-10">
+                        {isSubmitAvailable && (
+                            <Button
+                                ref={submitButtonRef}
+                                type="submit"
+                                className="t-gen-pending t-focus-ring w-full font-mono font-semibold">
+                                Submit
+                            </Button>
                         )}
+
                     </div>
                 </form>
             </Form>
