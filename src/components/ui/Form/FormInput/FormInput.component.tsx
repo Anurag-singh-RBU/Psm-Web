@@ -12,6 +12,8 @@ export const FormInput = <
 >({
     className,
     isOptional = false,
+    animateError = false,
+    validationRules,
     reactform,
     label,
     sublabel,
@@ -23,12 +25,15 @@ export const FormInput = <
         <FormField
             control={reactform.control}
             name={inputProps.name}
-            rules={{ required: inputProps.required ? 'This field is required' : false }}
+            rules={{
+                required: inputProps.required ? 'This field is required' : false,
+                ...validationRules,
+            }}
             render={({ field, fieldState }) => {
                 const hasError = Boolean(fieldState.error);
 
                 return (
-                    <FormItem className="w-full">
+                    <FormItem className={cn('w-full', animateError && 't-input-wrap', animateError && hasError && 'is-error')}>
                         {label ? (
                             <FormLabel className="ml-0.5 flex items-center">
                                 <span className="font-mono text-sm">{label}</span>
@@ -58,6 +63,8 @@ export const FormInput = <
                                 required={false}
                                 className={cn(
                                     className,
+                                        animateError && 't-input',
+                                        animateError && hasError && 'is-error is-shaking',
                                     hasError &&
                                     'border-destructive! ring-transparent duration-200 focus-visible:ring-destructive',
                                 )}

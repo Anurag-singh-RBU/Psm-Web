@@ -1,4 +1,4 @@
-import type { FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
+import type { FieldPath, FieldValues, RegisterOptions, UseFormReturn } from "react-hook-form";
 
 export interface FormInputProps<
     TFieldValues extends FieldValues = FieldValues,
@@ -11,4 +11,6 @@ export interface FormInputProps<
     sublabel?: string | undefined;
     isOptional?: boolean;
     inputRef?: React.Ref<HTMLInputElement>;
+    animateError?: boolean;
+    validationRules?: RegisterOptions<TFieldValues, TName>;
 }
