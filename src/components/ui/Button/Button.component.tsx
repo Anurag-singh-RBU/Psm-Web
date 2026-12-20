@@ -1,8 +1,10 @@
 import { forwardRef, type MouseEvent } from "react";
-import { buttonVariants } from "./Button.variants";
-import type { ButtonProps } from "./Button.types";
-import { cn } from "@/lib/utils/cn";
+
 import { playSound } from "@/lib/sound/sound.service";
+import { cn } from "@/lib/utils/cn";
+
+import type { ButtonProps } from "./Button.types";
+import { buttonVariants } from "./Button.variants";
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (

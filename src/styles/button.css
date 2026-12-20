@@ -1,0 +1,32 @@
+.button-primary-surface {
+  position: relative;
+  isolation: isolate;
+  background-color: #3b73e7;
+  transition: background-color 200ms ease;
+}
+
+.button-primary-surface::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("../assets/button-pixels.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  content: "";
+  -webkit-mask-image: radial-gradient(ellipse 100% 140% at center, #000 72%, rgb(0 0 0 / 60%) 100%);
+  mask-image: radial-gradient(ellipse 100% 140% at center, #000 72%, rgb(0 0 0 / 60%) 100%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary-surface:enabled:hover {
+    background-color: #3068dc;
+    transition-duration: 120ms;
+  }
+}
+
+.button-primary-surface:enabled:active {
+  background-color: #285bc6;
+  transition-duration: 80ms;
+}
